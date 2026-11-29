@@ -61,6 +61,7 @@ When a party or raid member has a debuff you can remove, a button with the debuf
 - **Every class with a dispel:** paladins (Purify, Cleanse), priests (Dispel Magic, Cure Disease, Abolish Disease), druids (Remove Curse, Cure Poison, Abolish Poison), shamans (Cure Poison, Cure Disease; Cure Toxins and Cleanse Spirit on Wrath) and mages (Remove Lesser Curse, Remove Curse). From Mists of Pandaria on, the game itself tells which debuffs your spec can remove, and monks and evokers are covered too.
 - **The tooltip** lists the debuffs the button removes.
 - **Colors:** red icon = out of range, blue icon = not enough mana. Members farther than the distance limit get no dispel buttons either.
+- **Quest debuffs stay:** Mother's Milk, the poison a Lower Blackrock Spire quest needs on you, never gets a button.
 - **In combat:** the game doesn't let addons add or move clickable buttons during a fight. So a debuff that shows up in combat gets a plain icon in the same place instead: the same picture and border color, but it takes no clicks, so a click there reaches the frame under it. Buttons that were there before the fight keep working. After combat the icons go and the buttons come back. Untick **Show dispel icons in combat** on the Dispels page if you'd rather see nothing new during a fight.
 - **Raids too:** in a raid the buttons sit in the top right corner of each raid frame, like the buff buttons, and hide during combat; the plain icons take their place there. Your own row works anywhere, also when you play alone.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.1
+
+- No dispel button for **Mother's Milk**, the poison a Lower Blackrock Spire quest needs you to keep.
+
 ## 1.14.0
 
 - **Paladins share their blessings**: paladins in your group who use Buff Tracker or Codex tell each other which blessing they give each class and member. The Party buffs page lists the other paladins' choices (the same one as yours in red), chat tells you once when two of you chose the same blessing, and with "every blessing" on a member's buttons leave out a blessing another paladin is giving them. When two of you chose the same one, the paladin whose name comes first in the alphabet keeps it. Untick **Share my blessings** to stop.
