@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.2
+
+- Backspace works again in the options page's search box (it did nothing while the page was open; [#2](https://github.com/Tylesser/BuffTracker/issues/2)).
+
 ## 1.14.1
 
 - No dispel button for **Mother's Milk**, the poison a Lower Blackrock Spire quest needs you to keep.
