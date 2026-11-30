@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.14.3
+
+- Tylesser settings window: drag its bottom right corner to make it bigger, and each addon in its list shows its icon.
+
 ## 1.14.2
 
 - Backspace works again in the options page's search box (it did nothing while the page was open; [#2](https://github.com/Tylesser/BuffTracker/issues/2)).
