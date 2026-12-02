@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.15.0
+
+- Party buff buttons: in a party, or alone, they cast the single-target buff (Arcane Intellect, Power Word: Fortitude, Mark of the Wild...) and keep your reagents. The group spell (Arcane Brilliance, Prayer of Fortitude, Gift of the Wild...) is only used in a raid, as Greater Blessings already were.
+- The X on the "Where buffs show" window closes it again.
+- Where the game hides buffs (like in battlegrounds), a buff you cast there no longer stays as a "When missing" icon. While buffs are hidden, Buff Tracker can't tell whether one is missing, so it stops showing it as missing until it can read them again.
+
 ## 1.14.3
 
 - Tylesser settings window: drag its bottom right corner to make it bigger, and each addon in its list shows its icon.

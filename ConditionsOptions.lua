@@ -53,6 +53,11 @@ local function Build()
   window.title = ns.T.TitleBar(window, L["Where buffs show"])
   local close = ns.T.CloseButton(window)
   close:SetPoint("TOPRIGHT", -6, -6)
+  -- T.CloseButton is only the look; the click is ours (2026-12-02: the X did nothing)
+  close:SetScript("OnClick", function()
+    window:Hide()
+  end)
+  window.close = close
   if type(UISpecialFrames) == "table" then
     table.insert(UISpecialFrames, "BuffTrackerConditions")
   end

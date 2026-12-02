@@ -92,7 +92,7 @@ Shared conventions, release steps and the game client are in the workspace file 
   drops to a new lower count at or below `party.reagentWarn`; the first count seen is only remembered. Never warn or
   flag low (`ns.ReagentLow`, orange tooltip line) when the count is 0 but the spell is usable: the IDs are then wrong. `ns.GROUP_BUFFS` and `ns.BLESSINGS` list each buff "family" (group spell first,
   then the single-target one; English spell names; reagent item IDs for the tooltip and the warning). `ns.ChooseSpell` takes the
-  first known spell that `IsUsableSpell` allows (low mana doesn't count). Buttons are `SecureActionButtonTemplate`
+  first known spell that `IsUsableSpell` allows (low mana doesn't count). Group spells (`group = true`, Greater Blessings `greater = true`) are skipped outside a raid when a later spell of the family is known (`Skipped`, the user's choice 2026-11-21 for blessings, 2026-12-02 for the rest): a party gets the single-target spell. Buttons are `SecureActionButtonTemplate`
   (type spell, unit partyN or raidN), up to 8 per unit, anchored to the unit's frame found by scanning Blizzard party frames,
   raid-style/raid frames, the `PartyFrame` pool, ElvUI and FlareUI (`FlareUI_Party0`-`4`) by name first. Party members
   still without a frame are searched with `EnumerateFrames` (visible frame with `unit` attribute exactly `partyN` or the
@@ -163,8 +163,10 @@ Shared conventions, release steps and the game client are in the workspace file 
 - Buffs are matched by name, never by spell ID, so every rank of a spell counts. A typed spell ID is turned into its name.
 - **Secret values:** Retail hides aura data from addons at times, and addons installed on Forever check for this too
   (`issecretvalue`, `C_Secrets`). When Forever actually hides buffs still needs checking in game. Asking for auras while `C_Secrets.ShouldAurasBeSecret()` is true is an error, and comparing a secret value is an error.
-  Keep every aura read behind the checks in `ReadBuffs`. A buff that can't be read keeps its last state, and a timer
-  that ends while buffs are hidden means "unknown" (grey), never "missing" (red).
+  Keep every aura read behind the checks in `ReadBuffs`. A buff that can't be read keeps its last state if it was on, and a timer
+  that ends while buffs are hidden means "unknown" (grey), never "missing" (red). One last seen missing becomes unknown
+  while buffs are hidden (`ns.Scan`, 2026-12-02: rebuffed in Warsong Gulch, the "When missing" icons stayed): nothing
+  that names a buff is readable then (forever UnitAuraDocumentation: SecretWhenUnitAuraRestricted), so it may be on.
 - The on-screen icons are plain frames, so they can change in combat. Click to cast (`clickToCast`, default on) is a
   separate pool of `SecureActionButtonTemplate` buttons in `Display.lua` (type spell, unit player), laid over the icons of
   known spells out of combat only. They're anchored to UIParent at the icon's center, never to the icon, as that would

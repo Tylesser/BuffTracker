@@ -29,12 +29,12 @@ A World of Warcraft addon that **reminds you when a buff is missing**. Choose th
 
 When a party member is missing one of your group buffs, a small button with the buff's icon appears next to their party frame. Click it to cast the buff on them. The button goes away once they have it.
 
-- **Group spell first, then the single one.** The button uses the group spell when you can cast it, and the single-target spell when you can't, usually because you're out of the reagent:
+- **Single-target in a party, group spell in a raid.** In a party, or alone, the button casts the single-target spell and your reagents stay in the bag. In a raid it uses the group spell when you can cast it, and the single-target spell when you can't, usually because you're out of the reagent:
   - Arcane Brilliance (Arcane Powder) → Arcane Intellect
   - Prayer of Fortitude (Holy or Sacred Candle) → Power Word: Fortitude
   - Prayer of Spirit → Divine Spirit, Prayer of Shadow Protection → Shadow Protection (Sacred Candle)
   - Gift of the Wild (Wild Berries or Wild Thornroot) → Mark of the Wild
-  - Greater Blessing (Symbol of Kings) → Blessing, but only in a raid: in a party, or alone, the buttons cast the normal Blessing
+  - Greater Blessing (Symbol of Kings) → Blessing
 - **Only where it helps.** Arcane Intellect and Divine Spirit aren't offered to warriors and rogues. Members who are dead or offline get no buttons.
 - **Camp buffs (WoW Forever):** a camp buff that doesn't stack with a class buff counts as that buff. A member with Boosted Stamina from a First Aid Kit gets no Power Word: Fortitude button; the same goes for Boosted Intellect (Arcane Intellect), Boosted Spirit (Divine Spirit), Boosted Stats from the Enchanted Lute (Mark of the Wild) or the Fish Bowl (Blessing of Kings), Boosted Attack Power (Blessing of Might) and Boosted Mana Regeneration (Blessing of Wisdom).
 - **Paladin blessings:** choose a blessing for each class, like Might for warriors and Wisdom for casters, and change it for single party members. A member's own choice is kept by name.

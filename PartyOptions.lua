@@ -393,7 +393,7 @@ function ns.CreatePartyOptions()
   note:SetPoint("TOPLEFT", panel, "TOPLEFT", LEFT_X, LIST_Y - #ns.GROUP_BUFFS * ROW_HEIGHT * 1.6 - 8)
   note:SetWidth(LEFT_WIDTH)
   note:SetJustifyH("LEFT")
-  note:SetText(L["The group spell is used when you can cast it. Without its reagent, the button casts the single-target spell instead."])
+  note:SetText(L["In a raid the group spell is used when you can cast it (without its reagent, the single-target spell). In a party, or alone, the buttons cast the single-target spell."])
 
   allBlessingsCheck = CheckBox(panel, L["Paladins: show every blessing they're missing"])
   allBlessingsCheck:SetPoint("TOPLEFT", note, "BOTTOMLEFT", -2, -12)
