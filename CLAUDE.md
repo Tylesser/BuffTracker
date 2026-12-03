@@ -58,6 +58,25 @@ Shared conventions, release steps and the game client are in the workspace file 
   stack with a class buff (Forever wiki, Camping). By spell ID (two are named "Boosted Stats"): ReadBuffs keeps
   `spellId`, ScanUnit fills `camps[unit]`, `Remaining()` counts a camp buff as its family (not `HasAnyBlessing`: a
   camp buff isn't another paladin's blessing). IDs from Forever's SpellName / SpellEffect tables (wago.tools `wowf`).
+- `Items.lua` (2026-12-03, the user's request; **the same file in Codex's Modules/Buffs**, root detection like
+  Share.lua): `ns.ItemChoices()` = the picker's items (rule items carried or worn, then `ns.BagItems()` minus
+  food / bandages / weapon oils / recipes / pets / mounts by GetItemInfoInstant class; Forever's Item table:
+  oils, poisons and stones are consumable 8), `ns.AddItem(id)` = the buff its use spell (or rule `aura`) gives,
+  item attached, mode missing, the rule's conditions. `ns.ITEM_RULES[itemID] = { aura, kind, wear, weapon,
+  enchant, mode, places, zones }` (the list and every ID's source at the top of Items.lua; first Arcane Censer /
+  Elemental Attractor and Argent Dawn Commission, then on 2026-12-03 "do all suggestions": Scourge gear, Natural
+  flasks, zone foods, Seal of the Dawn, battleground supplies). Entry kinds read by `ns.ItemEntryState` from
+  Core.lua's Scan: `worn` (equipped; Commission, Lichbane), `stock` (carried, mode active), `aura` (exact spell ID,
+  entry named after the item: the Well Fed foods, the Swiftness flask whose buff Forever names "Accuracy");
+  weapon coatings are slot-16 entries with `enchant` (ReadWeapons' enchant ID, GetWeaponEnchantInfo's 4th / 8th
+  value; an unknown ID counts). Stock and aura entries are never unwanted. Hyjal Summit and the Barrow Deeps
+  aren't in build 1.60.1's Map table: add their instance IDs to the flasks when they ship. A `wear` entry is always unwanted outside its rules (no option needed); `ns.db.swapBack[item] = { slot,
+  item }` from PLAYER_EQUIPMENT_CHANGED (13/14, `ns.ITEM_EVENTS` / `ns.ItemEvent`, registered by the host), and
+  its remove click is a secure `macro` with `/equipslot <slot> item:<id>` (forever SlashCommands.lua
+  EQUIP_TO_SLOT); without a known swap, no click. Zones (Conditions.lua `conditions.zones = { key = name }`:
+  "m<uiMapID>" with every parent map counting, "i<instanceID>" from GetInstanceInfo; inside an instance only
+  the instance counts, as a dungeon's uiMap hangs under its entrance zone); the window's "Only in these zones"
+  (`ns.HereZone`, Add where I am / Take this zone off / Clear). Bench `codex_roles` dumps `conditions_zones`.
 - `Display.lua`: the row of icons, centered on a draggable anchor, and `ns.Tick` (countdown and rescans). While
   `EditModeManagerFrame` is shown (hooked OnShow/OnHide, only on clients that have it) the row acts unlocked without
   changing `locked`. The position stays in `x`, `y`, not in Edit Mode layouts. An icon whose entry uses an item shows

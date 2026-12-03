@@ -14,6 +14,7 @@ Tylesser.lua
 Locales.lua
 Core.lua
 Conditions.lua
+Items.lua
 Display.lua
 Party.lua
 Dispel.lua

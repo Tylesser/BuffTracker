@@ -89,6 +89,15 @@ shareFrame:SetScript("OnEvent", function(_, event, ...)
   ns.ShareEvent(event, ...)
 end)
 
+-- What a worn item replaced (Items.lua: Argent Dawn Commission's "put back" click).
+local itemFrame = CreateFrame("Frame")
+for _, event in ipairs(ns.ITEM_EVENTS) do
+  itemFrame:RegisterEvent(event)
+end
+itemFrame:SetScript("OnEvent", function(_, event, ...)
+  ns.ItemEvent(event, ...)
+end)
+
 local sinceTick = 0
 eventFrame:SetScript("OnUpdate", function(_, elapsed)
   sinceTick = sinceTick + elapsed

@@ -7,6 +7,7 @@ local L = ns.L
 -- following the row shows the row's choices greyed.
 
 local WIDTH, HEIGHT = 420, 318
+local ZONES_HEIGHT = 110 -- "Only in these zones", above the warning, and room for a two-line summary (2026-12-03)
 local TALENTS_HEIGHT = 62 -- the Talents section, where the game has dual spec
 local ROLES_HEIGHT = 96 -- the Role section (group roles), under Group
 local window
@@ -41,7 +42,7 @@ end
 
 local function Build()
   window = CreateFrame("Frame", "BuffTrackerConditions", UIParent)
-  window:SetSize(WIDTH, HEIGHT + (ns.HasTalentGroups() and TALENTS_HEIGHT or 0) + (ns.HasRoles() and ROLES_HEIGHT or 0))
+  window:SetSize(WIDTH, HEIGHT + ZONES_HEIGHT + (ns.HasTalentGroups() and TALENTS_HEIGHT or 0) + (ns.HasRoles() and ROLES_HEIGHT or 0))
   window:SetFrameStrata("DIALOG")
   window:SetClampedToScreen(true)
   window:EnableMouse(true)
@@ -151,11 +152,34 @@ local function Build()
     last = check
   end
 
+  -- only in these zones (Conditions.lua zones; Items.lua's rules fill them for some items)
+  local zonesHeading = ns.T.Heading(window, L["Only in these zones"], WIDTH - 32)
+  window.zonesText = window:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+  window.zonesText:SetWidth(WIDTH - 32)
+  window.zonesText:SetJustifyH("LEFT")
+  window.zonesText:SetWordWrap(true)
+  window.zoneHere = ns.T.Button(window, 150, 20, L["Add where I am"])
+  window.zoneHere:SetPoint("BOTTOMLEFT", 16, 72)
+  window.zoneClear = ns.T.Button(window, 90, 20, L["Clear"])
+  window.zoneClear:SetPoint("LEFT", window.zoneHere, "RIGHT", 8, 0)
+  window.zonesText:SetPoint("BOTTOMLEFT", window.zoneHere, "TOPLEFT", 0, 6)
+  zonesHeading:SetPoint("BOTTOMLEFT", window.zonesText, "TOPLEFT", 0, 4)
+
+  window.zoneHere:SetScript("OnClick", function(self)
+    local key, name = ns.HereZone()
+    if key then
+      ns.SetCondition(Target(), "zone", key, (not self.taken) and (name or key) or false)
+    end
+  end)
+  window.zoneClear:SetScript("OnClick", function()
+    ns.SetCondition(Target(), "zones")
+  end)
+
   -- one setting for every buff (Conditions.lua ns.Unwanted): off by default
   window.warn = MakeCheck(window, L["Warn me when a buff with rules is on where they say no"], function(self)
     ns.SetWarnUnwanted(self:GetChecked() and true or false)
   end)
-  window.warn:SetPoint("BOTTOMLEFT", 12, 32)
+  window.warn:SetPoint("BOTTOMLEFT", 12, 46)
   window.warn:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
     GameTooltip:AddLine(L["Warn me to remove it"])
@@ -205,6 +229,14 @@ function ns.RefreshConditions()
   for _, check in ipairs(window.combat) do
     Ready(check, check.key == combat)
   end
+  -- only in these zones (Conditions.lua zones)
+  local zones = type(conditions.zones) == "table" and next(conditions.zones) and conditions.zones or nil
+  window.zonesText:SetText(zones and table.concat(ns.ZoneNames(zones), ", ") or L["Anywhere (no zone picked)"])
+  local hereKey = ns.HereZone()
+  window.zoneHere.taken = hereKey and zones and zones[hereKey] ~= nil
+  window.zoneHere:SetText(window.zoneHere.taken and L["Take this zone off"] or L["Add where I am"])
+  window.zoneHere:SetEnabled(editable and hereKey ~= nil)
+  window.zoneClear:SetEnabled(editable and zones ~= nil)
   window.warn:SetChecked(ns.db.warnUnwanted and true or false)
   local text = ns.ConditionsText(Conditions())
   window.summary:SetText(isEntry and not editable and L["Same as the whole row: %s"]:format(text) or text)

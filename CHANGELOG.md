@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.16.0
+
+- **Items from your bags** in the list of buffs to add: pick an elixir, flask, scroll or other usable item and its buff is tracked with the item attached, so a click on the icon uses it. Food, bandages and weapon oils aren't offered (weapon oils have their own weapon enchant entries).
+- **Items with rules of their own** (you can change them like any other rules):
+  - Arcane Censer and Elemental Attractor: Magical Awareness, only in dungeons.
+  - Against the Scourge (Eastern and Western Plaguelands, Stratholme, Scholomance, Naxxramas): Argent Dawn Commission and Lichbane (a click puts them on; worn anywhere else they say so, and the click puts back the trinket they replaced), Holy Mightstone, and Consecrated Sharpening Stone and Blessed Wizard Oil on your main hand (only their own enchant counts).
+  - Flasks of Natural Accuracy, Aggression, Precision and Swiftness: only in Mount Hyjal, where their bonus works.
+  - Westfall Stew in Westfall and Sweetpaw Jam in Mount Hyjal (their own Well Fed, not any other), and the Hoof-Shaped Foot Pedal in Desolace.
+  - Seal of the Dawn: only in Naxxramas.
+  - Battleground supplies (rations, bandages, draughts, battle standards): shown while you carry some, in the battleground where they work, so you remember to use them.
+- **Only in these zones:** a new part of the "Where buffs show" window. **Add where I am** adds your zone (or the dungeon you're in), **Clear** removes them all. A buff with zones shows only there.
+
 ## 1.15.0
 
 - Party buff buttons: in a party, or alone, they cast the single-target buff (Arcane Intellect, Power Word: Fortitude, Mark of the Wild...) and keep your reagents. The group spell (Arcane Brilliance, Prayer of Fortitude, Gift of the Wild...) is only used in a raid, as Greater Blessings already were.
