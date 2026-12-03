@@ -13,7 +13,7 @@ local RIGHT_WIDTH = 240
 local KEY_X, KEY_WIDTH = RIGHT_X + RIGHT_WIDTH + 30, 240 -- a third column: the next buff key (NextBuff.lua)
 
 local panel, lockCheck, clickCheck, shapeButton, sizeText, searchBox, searchHint, status, presetButton, rowWhere
-local keyButton
+local keyButton, readyCheck, restockCheck
 local trackedList, pickerList
 local spellbook = {}
 
@@ -294,6 +294,8 @@ function ns.RefreshOptions()
   presetButton:SetShown(preset ~= nil)
   presetButton:SetEnabled(preset ~= nil and #preset > 0)
   keyButton:SetText(ns.NextKeyText(keyButton))
+  readyCheck:SetChecked(ns.db.readyCheck)
+  restockCheck:SetChecked(ns.db.restock)
   RefreshTracked()
   RefreshPicker()
 end
@@ -378,6 +380,48 @@ function ns.CreateOptions()
   keyHelp:SetJustifyH("LEFT")
   keyHelp:SetText(L["Casts the first missing buff of your icon row on you, or uses its item, like a click on its icon. Out of combat only."]
     .. " " .. L["In a macro: %s"]:format("/click " .. ns.NEXT_BUTTON_NAME))
+
+  -- ready checks, the restock panel at merchants and the list to share (Group.lua, Restock.lua, ListShare.lua)
+  readyCheck = ns.T.Check(panel, L["Report at ready checks"])
+  readyCheck:SetPoint("TOPLEFT", keyHelp, "BOTTOMLEFT", -2, -14)
+  readyCheck:SetScript("OnClick", function(self)
+    ns.db.readyCheck = self:GetChecked() and true or false
+  end)
+  readyCheck:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(L["Report at ready checks"])
+    GameTooltip:AddLine(L["When a ready check starts, chat names the tracked buffs you're missing here and the ones that end within 5 minutes."], 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  readyCheck:SetScript("OnLeave", Hide)
+  restockCheck = ns.T.Check(panel, L["Restock panel at vendors"])
+  restockCheck:SetPoint("TOPLEFT", readyCheck, "BOTTOMLEFT", 0, 2)
+  restockCheck:SetScript("OnClick", function(self)
+    ns.db.restock = self:GetChecked() and true or false
+    ns.RestockEvent(ns.merchantOpen and "MERCHANT_SHOW" or "MERCHANT_CLOSED") -- (a vendor open now: shown or hidden at once)
+  end)
+  restockCheck:SetScript("OnEnter", function(self)
+    GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+    GameTooltip:AddLine(L["Restock panel at vendors"])
+    GameTooltip:AddLine(L["Beside a vendor that sells your reagents or the items your tracked buffs use: how many you have, and a button that buys up to your target."], 1, 1, 1, true)
+    GameTooltip:Show()
+  end)
+  restockCheck:SetScript("OnLeave", Hide)
+  local exportButton = ns.T.Button(panel, 116, 22, L["Export list"])
+  exportButton:SetPoint("TOPLEFT", restockCheck, "BOTTOMLEFT", 2, -10)
+  exportButton:SetScript("OnClick", function()
+    ns.OpenListShare("export")
+  end)
+  local importButton = ns.T.Button(panel, 116, 22, L["Import list"])
+  importButton:SetPoint("LEFT", exportButton, "RIGHT", 6, 0)
+  importButton:SetScript("OnClick", function()
+    ns.OpenListShare("import")
+  end)
+  local shareHelp = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  shareHelp:SetPoint("TOPLEFT", exportButton, "BOTTOMLEFT", 0, -6)
+  shareHelp:SetWidth(KEY_WIDTH)
+  shareHelp:SetJustifyH("LEFT")
+  shareHelp:SetText(L["Share your tracked list with another character or player as a line of text."])
 
   local trackedTitle = ns.T.Heading(panel, L["Tracked buffs"], LEFT_WIDTH)
   trackedTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, top - 60)

@@ -20,6 +20,10 @@ Party.lua
 Dispel.lua
 Share.lua
 NextBuff.lua
+Group.lua
+Restock.lua
+ListShare.lua
+Panels.lua
 Options.lua
 ConditionsOptions.lua
 PartyOptions.lua

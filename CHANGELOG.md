@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.17.0
+
+- **Ready checks:** when a ready check starts, chat (and a short note under your icons) names the tracked buffs you're missing there and the ones that end within 5 minutes, or says you're all set. `/btrack ready` shows it any time. Option "Report at ready checks".
+- **Your group's consumables:** `/btrack group` (or the button on the Party buffs page) lists who in your group has a flask or elixir and a food buff. Out of combat only.
+- **Restock at vendors:** at a vendor that sells your reagents, the items your tracked buffs use or battleground supplies, a small panel shows how many you have and buys up to a target you set with - and +. Option "Restock panel at vendors".
+- **Share your list:** "Export list" gives your tracked buffs (with their rules and zones) as a line of text; "Import list" replaces your list with one or adds what's new. Works between Buff Tracker and Codex.
+- Tylesser settings window: each addon's row in the list shows only its icon (hover it for the name); sub-pages keep their names.
+
 ## 1.16.0
 
 - **Items from your bags** in the list of buffs to add: pick an elixir, flask, scroll or other usable item and its buff is tracked with the item attached, so a click on the icon uses it. Food, bandages and weapon oils aren't offered (weapon oils have their own weapon enchant entries).

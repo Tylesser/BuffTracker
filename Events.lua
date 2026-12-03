@@ -98,6 +98,15 @@ itemFrame:SetScript("OnEvent", function(_, event, ...)
   ns.ItemEvent(event, ...)
 end)
 
+-- Ready checks and the restock panel at merchants (Group.lua, Restock.lua).
+local groupFrame = CreateFrame("Frame")
+for _, event in ipairs(ns.GROUP_EVENTS) do
+  pcall(groupFrame.RegisterEvent, groupFrame, event)
+end
+groupFrame:SetScript("OnEvent", function(_, event)
+  ns.GroupEvent(event)
+end)
+
 local sinceTick = 0
 eventFrame:SetScript("OnUpdate", function(_, elapsed)
   sinceTick = sinceTick + elapsed
@@ -176,6 +185,14 @@ SlashCmdList.BUFFTRACKER = function(msg)
     end
   elseif command == "party" then
     ns.OpenPartyOptions()
+  elseif command == "group" then
+    ns.ToggleGroupPanel()
+  elseif command == "ready" then
+    ns.ReadyCheck(true)
+  elseif command == "export" then
+    ns.OpenListShare("export")
+  elseif command == "import" then
+    ns.OpenListShare("import")
   elseif command == "dispel" or command == "dispels" then
     ns.OpenDispelOptions()
   elseif command == "debug" then
@@ -197,6 +214,9 @@ SlashCmdList.BUFFTRACKER = function(msg)
     print("  /btrack basics: " .. L["track the basic buffs of your class"])
     print("  " .. L["%s <buff> = <item>: the item a click on that icon uses"]:format("/btrack item"))
     print("  /btrack lock, /btrack unlock, /btrack reset (" .. L["put the icons back in place"] .. ")")
+    print("  /btrack group: " .. L["your group's flasks, elixirs and food"])
+    print("  /btrack ready: " .. L["what a ready check would name now"])
+    print("  /btrack export, /btrack import: " .. L["share your tracked list as text"])
     print("  /btrack debug: " .. L["show what the party buttons see"])
     print("  /btrack feedback: " .. L["report a bug or suggest an idea"])
 

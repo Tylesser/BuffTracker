@@ -77,6 +77,29 @@ Shared conventions, release steps and the game client are in the workspace file 
   "m<uiMapID>" with every parent map counting, "i<instanceID>" from GetInstanceInfo; inside an instance only
   the instance counts, as a dungeon's uiMap hangs under its entrance zone); the window's "Only in these zones"
   (`ns.HereZone`, Add where I am / Take this zone off / Clear). Bench `codex_roles` dumps `conditions_zones`.
+- `Group.lua`, `Restock.lua`, `ListShare.lua` (2026-12-03, the user's "do all"; **the same files in Codex's
+  Modules/Buffs**, root detection like Share.lua). Window code per host in `Panels.lua` (Buff Tracker: `ns.T`;
+  Codex: `codex.UI`). Events `ns.GROUP_EVENTS` (READY_CHECK, MERCHANT_SHOW, MERCHANT_CLOSED) through
+  `ns.GroupEvent`, from Events.lua's `groupFrame` / Codex Enable's `ns.groupFrame`.
+  - Ready check: the payload is SecretInChatMessagingLockdown (forever PartyInfoDocumentation), never read.
+    `ns.ReadyCheckReport` = entries whose rules apply: missing (mode not "active", known off), ending
+    (`READY_SOON_SECONDS` 300), unknown count. `ns.ReadyCheck(force)` prints and `ns.ShowReadyNote` (plain frame
+    under `ns.RowAnchor()`, 10 s, no mouse). Option `readyCheck`; `/btrack ready`.
+  - Consumables: `ns.FLASK_SPELLS` / `ns.FOOD_SPELLS` by spell ID (Forever Item / ItemXItemEffect / ItemEffect /
+    SpellName, build 1.60.1.71139: flasks = consumable 3, elixirs = 2 minus utility draughts; every "Well Fed"
+    spell plus the classic foods' own buffs). A hidden ID counts as food only by the client's Well Fed name
+    (spell 19705); a flask then stays unknown. `ns.ConsumablesOf(unit)` true / false / nil; rows carry a possibly
+    secret `name` (SetText only; `hasName`). Out of combat only. `ns.GroupUnits` = Party.lua's GroupUnits.
+  - Restock: `ns.RestockWanted` (entry items, reagents of enabled families you know, ITEM_RULES stock), targets
+    `db.restockTargets[id]` (20 reagents / 5 others, `RESTOCK_CHOICES`), `ns.RestockRows` (C_MerchantFrame.GetItemInfo:
+    price per lot of stackCount; extended cost, unpurchasable and numAvailable 0 left out, below 0 = no limit),
+    `ns.RestockPlan` (whole lots, money, stock; chunks of GetMerchantItemMaxStack), `ns.RestockBuy` only from the
+    Buy click (re-checks GetMerchantItemID). The panel is ours on UIParent at MerchantFrame's TOPRIGHT, made only
+    the first time a vendor sells something wanted. Option `restock`. Several BuyMerchantItem calls in one click
+    are untested in game.
+  - List share: `BTL1:` + base64 + `:` + checksum (Codex Profiles' scheme, own serializer, never loadstring);
+    `ns.ExportList`, `ns.DecodeList` (strict: unknown fields, types, lengths, `|`, modes, kinds, condition keys, zone
+    keys `^[mi]%d+$`, at most 60 entries without holes), `ns.ImportList(text, "replace" | "merge")`.
 - `Display.lua`: the row of icons, centered on a draggable anchor, and `ns.Tick` (countdown and rescans). While
   `EditModeManagerFrame` is shown (hooked OnShow/OnHide, only on clients that have it) the row acts unlocked without
   changing `locked`. The position stays in `x`, `y`, not in Edit Mode layouts. An icon whose entry uses an item shows
