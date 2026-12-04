@@ -15,7 +15,7 @@ local function Hide()
   GameTooltip:Hide()
 end
 
-local function Window(name, width, height, title)
+local function Window(name, width, height, title, id)
   local window = CreateFrame("Frame", name, UIParent)
   window:SetSize(width, height)
   window:SetFrameStrata("DIALOG")
@@ -37,6 +37,7 @@ local function Window(name, width, height, title)
     table.insert(UISpecialFrames, name) -- Escape closes it
   end
   window:Hide()
+  T.Scalable(window, id, ns.db and ns.db.panelScale) -- Alt + drag a corner: bigger or smaller
   return window
 end
 
@@ -162,7 +163,7 @@ function ns.RefreshGroupPanel()
 end
 
 local function CreateGroupPanel()
-  group = Window("BuffTrackerGroupPanel", 340, 420, L["Group consumables"])
+  group = Window("BuffTrackerGroupPanel", 340, 420, L["Group consumables"], "group")
   group:SetPoint("CENTER", 0, 60)
   local flaskHead = group:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
   flaskHead:SetPoint("TOPLEFT", group.band, "BOTTOMLEFT", 160, -8)
@@ -200,7 +201,7 @@ local function CreateGroupPanel()
       ns.RefreshGroupPanel()
     end
   end)
-  group:SetScript("OnShow", ns.RefreshGroupPanel)
+  group:HookScript("OnShow", ns.RefreshGroupPanel) -- (a hook: Window's T.Scalable hooks OnShow too)
 end
 
 -- /btrack group and the Party buffs page's button.
@@ -323,7 +324,7 @@ function ns.RefreshRestock()
 end
 
 local function CreateRestock()
-  restock = Window(nil, 286, 120, L["Restock"])
+  restock = Window(nil, 286, 120, L["Restock"], "restock")
   restock.rows = {}
   local since = 0
   restock:SetScript("OnUpdate", function(_, elapsed)
@@ -370,7 +371,7 @@ end
 local share
 
 local function CreateShare()
-  share = Window("BuffTrackerListShare", 460, 300, L["Share the tracked list"])
+  share = Window("BuffTrackerListShare", 460, 300, L["Share the tracked list"], "listShare")
   share:SetPoint("CENTER", 0, 80)
   share.text = share:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   share.text:SetPoint("TOPLEFT", share.band, "BOTTOMLEFT", 8, -8)

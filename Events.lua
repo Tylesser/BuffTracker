@@ -29,6 +29,7 @@ local function Setup()
     end
   end
   BuffTrackerDB.tracked = BuffTrackerDB.tracked or {}
+  BuffTrackerDB.panelScale = BuffTrackerDB.panelScale or {} -- each window's Alt + drag scale (Tylesser.lua T.Scalable)
   ns.db = BuffTrackerDB
   ns.SetupParty()
   ns.SetupDispel()

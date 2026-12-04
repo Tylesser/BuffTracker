@@ -31,6 +31,7 @@ A World of Warcraft addon that **reminds you when a buff is missing**. Choose th
 - **Weapon enchants.** Track **Main-hand weapon enchant** or **Off-hand weapon enchant** (at the end of the list on the right) to see when your oil, poison or sharpening stone is missing. Choose the item under it, and a click puts it on that weapon.
 - **Alert in combat.** Tick **Alert** under a tracked buff to hear the raid warning sound and see its icon flash when that buff drops during combat. This only works while the game lets addons see your buffs in combat (see below).
 - **Time left and stacks** on icons of active buffs. The time turns red in the last minute.
+- **Bigger or smaller windows.** Hold Alt and drag a corner of any Buff Tracker window to change its size; Alt + right-click a corner gives it its normal size back.
 - **Move and resize.** The icons start at the top of the screen. Drag the row wherever you want it, in Edit Mode or after unticking Lock position, and set the icon size.
 - **Square or round.** Show the icons, and the buttons next to party frames, as squares with a gold border or as circles with a gold ring.
 - **Saved per character,** because each class watches different buffs.

@@ -100,6 +100,8 @@ Shared conventions, release steps and the game client are in the workspace file 
   - List share: `BTL1:` + base64 + `:` + checksum (Codex Profiles' scheme, own serializer, never loadstring);
     `ns.ExportList`, `ns.DecodeList` (strict: unknown fields, types, lengths, `|`, modes, kinds, condition keys, zone
     keys `^[mi]%d+$`, at most 60 entries without holes), `ns.ImportList(text, "replace" | "merge")`.
+- Panel scale (2026-12-04): Tylesser.lua `T.Scalable` (Alt + drag a corner) on BuffTrackerConditions and the
+  Panels.lua windows (ids conditions / group / restock / listShare), saved in `BuffTrackerDB.panelScale`.
 - `Display.lua`: the row of icons, centered on a draggable anchor, and `ns.Tick` (countdown and rescans). While
   `EditModeManagerFrame` is shown (hooked OnShow/OnHide, only on clients that have it) the row acts unlocked without
   changing `locked`. The position stays in `x`, `y`, not in Edit Mode layouts. An icon whose entry uses an item shows

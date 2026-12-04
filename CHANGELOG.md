@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.18.0
+
+- Hold **Alt** and drag a corner of a window (Where buffs show, Group consumables, Restock, Share the tracked list) to make it bigger or smaller. Alt + right-click a corner gives it its normal size back; each window keeps its size.
+
 ## 1.17.0
 
 - **Ready checks:** when a ready check starts, chat (and a short note under your icons) names the tracked buffs you're missing there and the ones that end within 5 minutes, or says you're all set. `/btrack ready` shows it any time. Option "Report at ready checks".

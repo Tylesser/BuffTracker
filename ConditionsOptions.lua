@@ -62,6 +62,7 @@ local function Build()
   if type(UISpecialFrames) == "table" then
     table.insert(UISpecialFrames, "BuffTrackerConditions")
   end
+  ns.T.Scalable(window, "conditions", ns.db and ns.db.panelScale) -- Alt + drag a corner: bigger or smaller
 
   -- the buff's name (or "The whole row"), in normal case under the title band
   window.name = window:CreateFontString(nil, "OVERLAY", "GameFontNormal")
