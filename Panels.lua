@@ -37,7 +37,7 @@ local function Window(name, width, height, title, id)
     table.insert(UISpecialFrames, name) -- Escape closes it
   end
   window:Hide()
-  T.Scalable(window, id, ns.db and ns.db.panelScale) -- Alt + drag a corner: bigger or smaller
+  T.Scalable(window, id, ns.db and ns.db.panelScale, { gamepad = id == "restock" and "side" or nil }) -- Alt + drag a corner: bigger or smaller; gamepad: restock opens by itself beside the vendor
   return window
 end
 

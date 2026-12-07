@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.19.0
+
+- Buff Tracker's windows (group consumables, restock, list sharing, conditions) and the Tylesser settings window work with a controller in gamepad mode: the cursor moves into a window when it opens and B closes it. The restock panel beside the vendor joins without taking the controller from the game.
+
 ## 1.18.1
 
 - Tylesser settings window: the addon list is narrower: each addon is a small square icon tile, three to a row; an addon with sub-pages (Buff Tracker's Party buffs and Dispels, ...) has a +/- in its tile's corner that shows or hides them.
