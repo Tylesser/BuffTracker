@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.20.0
+
+- Each Edit Mode layout keeps its own place for the buff row: switch layouts and the row goes where you put it in that layout. A layout you haven't arranged yet uses the place you had before.
+
 ## 1.19.0
 
 - Buff Tracker's windows (group consumables, restock, list sharing, conditions) and the Tylesser settings window work with a controller in gamepad mode: the cursor moves into a window when it opens and B closes it. The restock panel beside the vendor joins without taking the controller from the game.

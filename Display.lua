@@ -95,17 +95,19 @@ local function FormatTime(seconds)
 end
 
 -- Top center of the screen until the row is moved. A moved row is saved as an offset from the
--- screen center, so it stays centered as icons come and go.
+-- screen center, so it stays centered as icons come and go; each Edit Mode layout keeps its own (T.LayoutGet).
 local function SavePosition()
   local x, y = anchor:GetCenter()
   local centerX, centerY = UIParent:GetCenter()
-  ns.db.x, ns.db.y = x - centerX, y - centerY
+  ns.T.LayoutSet(ns.db, "x", x - centerX)
+  ns.T.LayoutSet(ns.db, "y", y - centerY)
 end
 
 local function ApplyPosition()
   anchor:ClearAllPoints()
-  if ns.db.x and ns.db.y then
-    anchor:SetPoint("CENTER", UIParent, "CENTER", ns.db.x, ns.db.y)
+  local x, y = ns.T.LayoutGet(ns.db, "x"), ns.T.LayoutGet(ns.db, "y")
+  if x and y then
+    anchor:SetPoint("CENTER", UIParent, "CENTER", x, y)
   else
     anchor:SetPoint("CENTER", UIParent, "TOP", 0, -TOP_OFFSET)
   end
@@ -137,6 +139,9 @@ function ns.CreateDisplay()
   anchorLabel:SetText(L["BUFF TRACKER: DRAG TO MOVE"])
 
   ApplyPosition()
+
+  -- another Edit Mode layout: its own place
+  ns.T.OnLayoutChange(ApplyPosition)
 
   -- Clients with Edit Mode: the row can be moved there too, like Blizzard's own frames.
   local manager = EditModeManagerFrame
@@ -609,7 +614,8 @@ function ns.SetIconSize(size)
 end
 
 function ns.ResetPosition()
-  ns.db.x, ns.db.y = nil, nil
+  ns.T.LayoutSet(ns.db, "x", nil)
+  ns.T.LayoutSet(ns.db, "y", nil)
   ApplyPosition()
   ns.UpdateDisplay()
 end
