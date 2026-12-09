@@ -3,6 +3,7 @@
 ## Notes: Pick the buffs you care about and get an icon whenever one is missing, plus click-to-buff and click-to-dispel buttons on your party frames.
 ## Author: Tylesser
 ## Version: @project-version@
+## SavedVariables: TylesserTheme
 ## SavedVariablesPerCharacter: BuffTrackerDB
 ## IconTexture: Interface\AddOns\BuffTracker\Media\Icon
 ## X-License: MIT
