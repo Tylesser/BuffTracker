@@ -163,6 +163,8 @@ SlashCmdList.BUFFTRACKER = function(msg)
     end
   elseif command == "basics" then
     ns.AddPreset()
+  elseif command == "raid" then
+    ns.AddRaidList()
   elseif command == "item" then
     -- /btrack item <buff> = <item name, ID or link>; without "= item" it goes back to none
     local name, item = rest:match("^(.-)%s*=%s*(.-)$")
@@ -213,6 +215,7 @@ SlashCmdList.BUFFTRACKER = function(msg)
     print("  /btrack dispel: " .. L["dispel buttons for your party and yourself"])
     print("  " .. L["%s <name or spell ID>, %s <name>, %s"]:format("/btrack add", "/btrack remove", "/btrack list"))
     print("  /btrack basics: " .. L["track the basic buffs of your class"])
+    print("  /btrack raid: " .. L["track a flask, food and %s inside the raids"]:format(ns.RaidFireName()))
     print("  " .. L["%s <buff> = <item>: the item a click on that icon uses"]:format("/btrack item"))
     print("  /btrack lock, /btrack unlock, /btrack reset (" .. L["put the icons back in place"] .. ")")
     print("  /btrack group: " .. L["your group's flasks, elixirs and food"])

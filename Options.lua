@@ -13,7 +13,7 @@ local RIGHT_WIDTH = 240
 local KEY_X, KEY_WIDTH = RIGHT_X + RIGHT_WIDTH + 30, 240 -- a third column: the next buff key (NextBuff.lua)
 
 local panel, lockCheck, clickCheck, shapeButton, sizeText, searchBox, searchHint, status, presetButton, rowWhere
-local keyButton, readyCheck, restockCheck
+local keyButton, readyCheck, restockCheck, raidButton
 local trackedList, pickerList
 local spellbook = {}
 
@@ -296,6 +296,7 @@ function ns.RefreshOptions()
   keyButton:SetText(ns.NextKeyText(keyButton))
   readyCheck:SetChecked(ns.db.readyCheck)
   restockCheck:SetChecked(ns.db.restock)
+  raidButton:SetEnabled(#ns.RaidBuffsToAdd() > 0)
   RefreshTracked()
   RefreshPicker()
 end
@@ -309,6 +310,20 @@ local function PresetTooltip(self)
   else
     GameTooltip:AddLine(L["You already track the basic buffs of your class that you know."], 1, 1, 1, true)
   end
+  GameTooltip:Show()
+end
+
+-- "Add raid buffs" (Items.lua ns.AddRaidList): what it would add, and where those show.
+local function RaidTooltip(self)
+  local list = ns.RaidBuffsToAdd()
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine(self:GetText())
+  if #list > 0 then
+    GameTooltip:AddLine(L["Adds: %s"]:format(table.concat(list, ", ")), 1, 1, 1, true)
+  else
+    GameTooltip:AddLine(L["You already track the raid buffs."], 1, 1, 1, true)
+  end
+  GameTooltip:AddLine(L["Raids: %s"]:format(table.concat(ns.RaidNames(), ", ")), 0.6, 0.6, 0.6, true)
   GameTooltip:Show()
 end
 
@@ -422,6 +437,19 @@ function ns.CreateOptions()
   shareHelp:SetWidth(KEY_WIDTH)
   shareHelp:SetJustifyH("LEFT")
   shareHelp:SetText(L["Share your tracked list with another character or player as a line of text."])
+  -- the raids' flask, food and fire protection (Items.lua)
+  raidButton = ns.T.Button(panel, 238, 22, L["Add raid buffs"])
+  raidButton:SetPoint("TOPLEFT", shareHelp, "BOTTOMLEFT", 0, -12)
+  raidButton:SetScript("OnClick", function()
+    ns.AddRaidList()
+  end)
+  raidButton:SetScript("OnEnter", RaidTooltip)
+  raidButton:SetScript("OnLeave", Hide)
+  local raidHelp = panel:CreateFontString(nil, "OVERLAY", "GameFontDisableSmall")
+  raidHelp:SetPoint("TOPLEFT", raidButton, "BOTTOMLEFT", 0, -6)
+  raidHelp:SetWidth(KEY_WIDTH)
+  raidHelp:SetJustifyH("LEFT")
+  raidHelp:SetText(L["A flask or elixir, a food buff and %s, each shown only inside the raids it is for."]:format(ns.RaidFireName()))
 
   local trackedTitle = ns.T.Heading(panel, L["Tracked buffs"], LEFT_WIDTH)
   trackedTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, top - 60)

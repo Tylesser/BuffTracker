@@ -70,7 +70,14 @@ Shared conventions, release steps and the game client are in the workspace file 
   entry named after the item: the Well Fed foods, the Swiftness flask whose buff Forever names "Accuracy");
   weapon coatings are slot-16 entries with `enchant` (ReadWeapons' enchant ID, GetWeaponEnchantInfo's 4th / 8th
   value; an unknown ID counts). Stock and aura entries are never unwanted. Hyjal Summit and the Barrow Deeps
-  aren't in build 1.60.1's Map table: add their instance IDs to the flasks when they ship. A `wear` entry is always unwanted outside its rules (no option needed); `ns.db.swapBack[item] = { slot,
+  are now in Forever's Map table (2981, 3052; build 1.60.1.71346) and on the Natural flasks' zones.
+  Raid buffs (2026-12-10, the raids opened 2026-12-09): `ns.RAID_LIST` / `ns.AddRaidList()` / `ns.RaidBuffsToAdd()`
+  ("Add raid buffs" in the third column under the share buttons, `/btrack raid`): entries of kind "flask" / "food"
+  (saved names `ns.KIND_KEYS`, shown as `ns.KIND_LABELS` through `ns.EntryName`, state from Group.lua's
+  `ns.ConsumableState` by FLASK_SPELLS / FOOD_SPELLS; never unwanted; ListShare accepts them without an item, name
+  must be the key) in Onyxia's Lair 249, Hyjal Summit 2981, the Barrow Deeps 3052, plus Fire Protection (17543 by
+  name: both potions) and a paladin's known Fire Resistance Aura (19891) in Onyxia's Lair. Instance zone names come
+  from `GetRealZoneText(instanceID)` (Conditions.lua `ns.ZoneName`). A `wear` entry is always unwanted outside its rules (no option needed); `ns.db.swapBack[item] = { slot,
   item }` from PLAYER_EQUIPMENT_CHANGED (13/14, `ns.ITEM_EVENTS` / `ns.ItemEvent`, registered by the host), and
   its remove click is a secure `macro` with `/equipslot <slot> item:<id>` (forever SlashCommands.lua
   EQUIP_TO_SLOT); without a known swap, no click. Zones (Conditions.lua `conditions.zones = { key = name }`:

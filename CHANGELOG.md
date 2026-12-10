@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.22.0
+
+- Raid buffs: **Add raid buffs** on the options page (or `/btrack raid`) tracks a flask or elixir and a food buff that show only inside Onyxia's Lair, Hyjal Summit and the Barrow Deeps, plus Fire Protection (either potion) for Onyxia's Lair. Paladins who know Fire Resistance Aura get it for Onyxia's Lair too.
+- The Flasks of Natural Accuracy, Aggression, Precision and Swiftness now also show in Hyjal Summit and the Barrow Deeps, where their extra bonus works.
+- Zone rules show raid and dungeon names in your client's language.
+- The Tylesser settings window lists the addons in one column, each with its icon and name.
+- A tracked buff counts as on while you have its Greater or group version (Greater Blessing of Kings for Blessing of Kings, Arcane Brilliance for Arcane Intellect, Prayer of Fortitude, Gift of the Wild and the others), so the row and ready checks no longer call it missing.
+
 ## 1.21.0
 
 - Themes: pick one of eight looks (Runestone, Hearthwood, Classic, Slate, Dusk, Obsidian, Onyx, Bronze) with **Theme** at the top of the Tylesser settings window. One theme for every Tylesser addon, the same as Codex's when Codex is installed; it shows after a reload.
