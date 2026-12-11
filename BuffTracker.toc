@@ -22,6 +22,7 @@ Dispel.lua
 Share.lua
 NextBuff.lua
 Group.lua
+WorldBuffs.lua
 Restock.lua
 ListShare.lua
 Panels.lua

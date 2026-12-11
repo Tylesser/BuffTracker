@@ -107,6 +107,19 @@ Shared conventions, release steps and the game client are in the workspace file 
   - List share: `BTL1:` + base64 + `:` + checksum (Codex Profiles' scheme, own serializer, never loadstring);
     `ns.ExportList`, `ns.DecodeList` (strict: unknown fields, types, lengths, `|`, modes, kinds, condition keys, zone
     keys `^[mi]%d+$`, at most 60 entries without holes), `ns.ImportList(text, "replace" | "merge")`.
+- `WorldBuffs.lua` (2026-12-11, after Blizzard's 2026-12-09 hotfix: the Rend and Onyxia buffs reach every capital;
+  **the same file in Codex's Modules/Buffs**, root detection like Share.lua). `ns.AddWorldBuffs` / `ns.WorldBuffsToAdd`
+  ("Add world buffs" under Add raid buffs, `/btrack world`): your faction's Rend buff (Horde 16609 Warchief's
+  Blessing, Alliance 460939 Might of Stormwind) and Rallying Cry 22888, by the client's name (so every spell ID of the
+  same buff counts), mode active. Option `worldAlerts` (default on, check box under the button): `ns.WorldYell(guid)`
+  from CHAT_MSG_MONSTER_YELL's 12th value (secret = dropped) by NPC ID `ns.WORLD_HERALDS` (10719 Rend; 14392 / 14720
+  / 14721 Onyxia; 14394 Major Mattingly both, named "World buff"; Forever's Stormwind Crier 269863 yells news too, so
+  never), delays `ns.WORLD_DELAY` (Rend 6 s, Onyxia 14 s from the first yell, NovaWorldBuffs' Classic timings),
+  `ns.WorldAlert` (chat + RaidNotice_AddMessage on RaidWarningFrame + raid warning sound; one per drop within
+  `WORLD_REPEAT` 30 s); the same goes to the guild (`ns.WORLD_PREFIX` "TylesserWorld", `1:Y:<kind>:<uiMapID>`, never
+  in combat or chat lockdown; `ns.WorldReceive` drops secret / own / non-guild / unknown). `ns.WorldTick()` (host
+  tick, every 5 s) prints once when a tracked world buff has `WORLD_WARN_SECONDS` 300 left. Events
+  `ns.WORLD_EVENTS` from Events.lua's `worldFrame`. Not tested in game (the delays on Forever, Mattingly's two buffs).
 - Panel scale (2026-12-04): Tylesser.lua `T.Scalable` (Alt + drag a corner) on BuffTrackerConditions and the
   Panels.lua windows (ids conditions / group / restock / listShare), saved in `BuffTrackerDB.panelScale`.
 - `Display.lua`: the row of icons, centered on a draggable anchor, and `ns.Tick` (countdown and rescans). While

@@ -108,12 +108,23 @@ groupFrame:SetScript("OnEvent", function(_, event)
   ns.GroupEvent(event)
 end)
 
+-- World buff alerts: heralds' yells and the guild's (WorldBuffs.lua).
+ns.WorldSetup()
+local worldFrame = CreateFrame("Frame")
+for _, event in ipairs(ns.WORLD_EVENTS) do
+  pcall(worldFrame.RegisterEvent, worldFrame, event)
+end
+worldFrame:SetScript("OnEvent", function(_, event, ...)
+  ns.WorldEvent(event, ...)
+end)
+
 local sinceTick = 0
 eventFrame:SetScript("OnUpdate", function(_, elapsed)
   sinceTick = sinceTick + elapsed
   if sinceTick >= TICK_SECONDS and ns.db then
     ns.Tick(sinceTick)
     ns.PartyTick(sinceTick)
+    ns.WorldTick()
     sinceTick = 0
   end
 end)
@@ -165,6 +176,8 @@ SlashCmdList.BUFFTRACKER = function(msg)
     ns.AddPreset()
   elseif command == "raid" then
     ns.AddRaidList()
+  elseif command == "world" then
+    ns.AddWorldBuffs()
   elseif command == "item" then
     -- /btrack item <buff> = <item name, ID or link>; without "= item" it goes back to none
     local name, item = rest:match("^(.-)%s*=%s*(.-)$")
@@ -216,6 +229,7 @@ SlashCmdList.BUFFTRACKER = function(msg)
     print("  " .. L["%s <name or spell ID>, %s <name>, %s"]:format("/btrack add", "/btrack remove", "/btrack list"))
     print("  /btrack basics: " .. L["track the basic buffs of your class"])
     print("  /btrack raid: " .. L["track a flask, food and %s inside the raids"]:format(ns.RaidFireName()))
+    print("  /btrack world: " .. L["track the world buffs of your faction"])
     print("  " .. L["%s <buff> = <item>: the item a click on that icon uses"]:format("/btrack item"))
     print("  /btrack lock, /btrack unlock, /btrack reset (" .. L["put the icons back in place"] .. ")")
     print("  /btrack group: " .. L["your group's flasks, elixirs and food"])

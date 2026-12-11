@@ -13,7 +13,7 @@ local RIGHT_WIDTH = 240
 local KEY_X, KEY_WIDTH = RIGHT_X + RIGHT_WIDTH + 30, 240 -- a third column: the next buff key (NextBuff.lua)
 
 local panel, lockCheck, clickCheck, shapeButton, sizeText, searchBox, searchHint, status, presetButton, rowWhere
-local keyButton, readyCheck, restockCheck, raidButton
+local keyButton, readyCheck, restockCheck, raidButton, worldButton, worldCheck
 local trackedList, pickerList
 local spellbook = {}
 
@@ -297,6 +297,8 @@ function ns.RefreshOptions()
   readyCheck:SetChecked(ns.db.readyCheck)
   restockCheck:SetChecked(ns.db.restock)
   raidButton:SetEnabled(#ns.RaidBuffsToAdd() > 0)
+  worldButton:SetEnabled(#ns.WorldBuffsToAdd() > 0)
+  worldCheck:SetChecked(ns.db.worldAlerts)
   RefreshTracked()
   RefreshPicker()
 end
@@ -324,6 +326,27 @@ local function RaidTooltip(self)
     GameTooltip:AddLine(L["You already track the raid buffs."], 1, 1, 1, true)
   end
   GameTooltip:AddLine(L["Raids: %s"]:format(table.concat(ns.RaidNames(), ", ")), 0.6, 0.6, 0.6, true)
+  GameTooltip:Show()
+end
+
+-- "Add world buffs" (WorldBuffs.lua ns.AddWorldBuffs): what it would add.
+local function WorldTooltip(self)
+  local list = ns.WorldBuffsToAdd()
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine(self:GetText())
+  if #list > 0 then
+    GameTooltip:AddLine(L["Adds: %s"]:format(table.concat(list, ", ")), 1, 1, 1, true)
+  else
+    GameTooltip:AddLine(L["You already track the world buffs."], 1, 1, 1, true)
+  end
+  GameTooltip:AddLine(L["Shown with the time left while you have one."], 0.6, 0.6, 0.6, true)
+  GameTooltip:Show()
+end
+
+local function WorldAlertTooltip(self)
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine(L["World buff alerts"])
+  GameTooltip:AddLine(L["A raid warning when a herald announces a world buff (Rend or Onyxia), also when a guild member with Buff Tracker or Codex hears it in another city, and a chat line when a tracked world buff has 5 minutes left."], 1, 1, 1, true)
   GameTooltip:Show()
 end
 
@@ -450,6 +473,21 @@ function ns.CreateOptions()
   raidHelp:SetWidth(KEY_WIDTH)
   raidHelp:SetJustifyH("LEFT")
   raidHelp:SetText(L["A flask or elixir, a food buff and %s, each shown only inside the raids it is for."]:format(ns.RaidFireName()))
+  -- world buffs and their alerts (WorldBuffs.lua)
+  worldButton = ns.T.Button(panel, 238, 22, L["Add world buffs"])
+  worldButton:SetPoint("TOPLEFT", raidHelp, "BOTTOMLEFT", 0, -12)
+  worldButton:SetScript("OnClick", function()
+    ns.AddWorldBuffs()
+  end)
+  worldButton:SetScript("OnEnter", WorldTooltip)
+  worldButton:SetScript("OnLeave", Hide)
+  worldCheck = ns.T.Check(panel, L["World buff alerts"])
+  worldCheck:SetPoint("TOPLEFT", worldButton, "BOTTOMLEFT", -2, -4)
+  worldCheck:SetScript("OnClick", function(self)
+    ns.SetWorldAlerts(self:GetChecked())
+  end)
+  worldCheck:SetScript("OnEnter", WorldAlertTooltip)
+  worldCheck:SetScript("OnLeave", Hide)
 
   local trackedTitle = ns.T.Heading(panel, L["Tracked buffs"], LEFT_WIDTH)
   trackedTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, top - 60)

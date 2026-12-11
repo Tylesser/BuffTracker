@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.23.0
+
+- World buffs: **Add world buffs** (or `/btrack world`) tracks your faction's Rend buff (Warchief's Blessing or Might of Stormwind) and Rallying Cry of the Dragonslayer, shown with the time left while you have them.
+- **World buff alerts** (on by default): a raid warning when a herald announces a world buff ("Warchief's Blessing in about 6 seconds"), also when a guild member with Buff Tracker or Codex hears it in another city (since the 2026-12-09 hotfix the buffs reach every capital), and a chat line when one has 5 minutes left.
+
 ## 1.22.0
 
 - Raid buffs: **Add raid buffs** on the options page (or `/btrack raid`) tracks a flask or elixir and a food buff that show only inside Onyxia's Lair, Hyjal Summit and the Barrow Deeps, plus Fire Protection (either potion) for Onyxia's Lair. Paladins who know Fire Resistance Aura get it for Onyxia's Lair too.
