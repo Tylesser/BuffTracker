@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.23.1
+
+- Marked as up to date for retail 12.1.7 and Titan Classic 3.80.2.
+
 ## 1.23.0
 
 - World buffs: **Add world buffs** (or `/btrack world`) tracks your faction's Rend buff (Warchief's Blessing or Might of Stormwind) and Rallying Cry of the Dragonslayer, shown with the time left while you have them.
