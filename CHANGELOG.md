@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.24.0
+
+- Your action buttons glow while they would give you a missing tracked buff (Blizzard's bars, Bartender4, Dominos). On by default.
+- Return the favour (off by default): when someone buffs you (a group member, or someone you can see as your target, mouseover or nameplate), the next-buff key gives one of your buffs back to them, and chat tells you once.
+
 ## 1.23.1
 
 - Marked as up to date for retail 12.1.7 and Titan Classic 3.80.2.

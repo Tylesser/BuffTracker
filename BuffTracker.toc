@@ -1,6 +1,6 @@
 ## Interface: 16001, 11508, 11509, 20506, 38000, 38002, 50504, 120100, 120105, 120107
 ## Title: Tylesser - Buff Tracker
-## Notes: Pick the buffs you care about and get an icon whenever one is missing, plus click-to-buff and click-to-dispel buttons on your party frames.
+## Notes: Pick the buffs you care about and get an icon whenever one is missing, plus click-to-buff and click-to-dispel buttons on your party frames. For WoW Forever, Classic and Retail.
 ## Author: Tylesser
 ## Version: @project-version@
 ## SavedVariables: TylesserTheme
@@ -21,6 +21,8 @@ Party.lua
 Dispel.lua
 Share.lua
 NextBuff.lua
+ButtonGlow.lua
+Favour.lua
 Group.lua
 WorldBuffs.lua
 Restock.lua

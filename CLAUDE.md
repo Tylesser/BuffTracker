@@ -263,3 +263,15 @@ Shared conventions, release steps and the game client are in the workspace file 
   dispels on, `ns.PartyTick` updates right after events in combat (raids at most every 0.5 s), so a debuff shows
   within a tick; without, the once-a-second refresh stays.
 - Avoid UI templates that differ per client (sliders, dropdowns). The icon size uses plain buttons for this reason.
+- `ButtonGlow.lua` and `Favour.lua` (2026-12-20, the user's "do all" of the CurseForge ideas; **twins of Codex's
+  Modules/Buffs files**, byte for byte). Button glow (`buttonGlow`, on): a blue pulsing frame of ours on the action
+  button (Blizzard's bars incl. MultiBar5-7, Bartender4 `BT4Button1-120` via LibActionButton state/callbacks,
+  `DominosActionButton1-180`) whose spell (name, every rank, group version), macro, item or weapon oil/poison/stone/imbue
+  gives a known-missing tracked buff; made out of combat, only alpha in a fight; never the game's alert manager.
+  Return the favour (`favour`, off): ReadBuffs keeps `source` (readable caster only); a fresh class buff from someone
+  else is remembered 2 minutes; while nothing of yours is missing the next-buff button gives one of yours back: group
+  members by unit, others by `macrotext` `/cleartarget` + `/targetexact Name-Realm` + `/cast [@target,help,nodead]`
+  (they stay your target; not found = no target, nothing cast). Coatings for the weapon-enchant glow are an allow list
+  `ns.COATINGS` (47 IDs; lures, Bag of Marbles, Bogling Root share the item subclass). Given = the key's click, then
+  UNIT_SPELLCAST_SENT with that person as target, then SUCCEEDED with the same castGUID (`ns.FAVOUR_EVENTS`). Hosts register `ns.GLOW_EVENTS` + UNIT_SPELLCAST_SUCCEEDED
+  (player) and call `ns.FavourTick`. Untested in game.

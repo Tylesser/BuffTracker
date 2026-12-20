@@ -118,6 +118,26 @@ worldFrame:SetScript("OnEvent", function(_, event, ...)
   ns.WorldEvent(event, ...)
 end)
 
+-- Glow on your action buttons (ButtonGlow.lua) and giving buffs back (Favour.lua).
+local buttonFrame = CreateFrame("Frame")
+for _, event in ipairs(ns.GLOW_EVENTS) do
+  pcall(buttonFrame.RegisterEvent, buttonFrame, event)
+end
+for _, event in ipairs(ns.FAVOUR_EVENTS) do
+  pcall(buttonFrame.RegisterUnitEvent, buttonFrame, event, "player")
+end
+buttonFrame:SetScript("OnEvent", function(_, event, ...)
+  if not ns.db then
+    return
+  end
+  if ns.FAVOUR_EVENT[event] then
+    ns.FavourEvent(event, ...)
+  else
+    ns.GlowEvent(event)
+  end
+end)
+ns.buttonFrame = buttonFrame
+
 local sinceTick = 0
 eventFrame:SetScript("OnUpdate", function(_, elapsed)
   sinceTick = sinceTick + elapsed
@@ -125,6 +145,7 @@ eventFrame:SetScript("OnUpdate", function(_, elapsed)
     ns.Tick(sinceTick)
     ns.PartyTick(sinceTick)
     ns.WorldTick()
+    ns.FavourTick(sinceTick)
     sinceTick = 0
   end
 end)

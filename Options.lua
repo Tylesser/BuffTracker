@@ -13,7 +13,7 @@ local RIGHT_WIDTH = 240
 local KEY_X, KEY_WIDTH = RIGHT_X + RIGHT_WIDTH + 30, 240 -- a third column: the next buff key (NextBuff.lua)
 
 local panel, lockCheck, clickCheck, shapeButton, sizeText, searchBox, searchHint, status, presetButton, rowWhere
-local keyButton, readyCheck, restockCheck, raidButton, worldButton, worldCheck
+local keyButton, readyCheck, restockCheck, raidButton, worldButton, worldCheck, glowCheck, favourCheck
 local trackedList, pickerList
 local spellbook = {}
 
@@ -299,6 +299,8 @@ function ns.RefreshOptions()
   raidButton:SetEnabled(#ns.RaidBuffsToAdd() > 0)
   worldButton:SetEnabled(#ns.WorldBuffsToAdd() > 0)
   worldCheck:SetChecked(ns.db.worldAlerts)
+  glowCheck:SetChecked(ns.db.buttonGlow ~= false)
+  favourCheck:SetChecked(ns.db.favour == true)
   RefreshTracked()
   RefreshPicker()
 end
@@ -366,6 +368,20 @@ local function CreateSizeButton(label, delta)
     ns.SetIconSize(ns.db.iconSize + delta)
   end)
   return button
+end
+
+local function GlowTooltip(self)
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine(L["Glow on action buttons"])
+  GameTooltip:AddLine(L["An action button that would give you a missing tracked buff (its spell, its item, or an oil, poison or imbue for a weapon enchant) glows until the buff is on. Blizzard's bars, Bartender4 and Dominos."], 1, 1, 1, true)
+  GameTooltip:Show()
+end
+
+local function FavourTooltip(self)
+  GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+  GameTooltip:AddLine(L["Return the favour"])
+  GameTooltip:AddLine(L["When another player buffs you, the key for the next missing buff gives one of your buffs back to them while nothing of yours is missing, and chat tells you once. Works for group members; others only while the game shows them to addons (your target, mouseover or a nameplate), and they stay your target after the cast. Forgotten after 2 minutes, out of reach, or once given."], 1, 1, 1, true)
+  GameTooltip:Show()
 end
 
 function ns.CreateOptions()
@@ -488,6 +504,21 @@ function ns.CreateOptions()
   end)
   worldCheck:SetScript("OnEnter", WorldAlertTooltip)
   worldCheck:SetScript("OnLeave", Hide)
+  -- glow on your action buttons, giving buffs back (ButtonGlow.lua, Favour.lua)
+  glowCheck = ns.T.Check(panel, L["Glow on action buttons"])
+  glowCheck:SetPoint("TOPLEFT", worldCheck, "BOTTOMLEFT", 0, -8)
+  glowCheck:SetScript("OnClick", function(self)
+    ns.SetButtonGlow(self:GetChecked())
+  end)
+  glowCheck:SetScript("OnEnter", GlowTooltip)
+  glowCheck:SetScript("OnLeave", Hide)
+  favourCheck = ns.T.Check(panel, L["Return the favour"])
+  favourCheck:SetPoint("TOPLEFT", glowCheck, "BOTTOMLEFT", 0, 2)
+  favourCheck:SetScript("OnClick", function(self)
+    ns.SetFavour(self:GetChecked())
+  end)
+  favourCheck:SetScript("OnEnter", FavourTooltip)
+  favourCheck:SetScript("OnLeave", Hide)
 
   local trackedTitle = ns.T.Heading(panel, L["Tracked buffs"], LEFT_WIDTH)
   trackedTitle:SetPoint("TOPLEFT", panel, "TOPLEFT", 16, top - 60)
