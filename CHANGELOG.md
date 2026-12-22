@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.24.1
+
+- Since the game's update of 20 November it can leave out your realm's name. The place of the buff icons kept in an Edit Mode layout of one character no longer goes back to its default when that changes.
+
 ## 1.24.0
 
 - Your action buttons glow while they would give you a missing tracked buff (Blizzard's bars, Bartender4, Dominos). On by default.
